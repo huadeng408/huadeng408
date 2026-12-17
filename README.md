@@ -23,7 +23,7 @@ M.S. Candidate in Artificial Intelligence (3rd Year, 211 University, Beijing) ·
 | **Kubernetes** | [#144878](https://github.com/kubernetes/kubernetes/pull/144878) Remove an unnecessary dependency from the resource API and test that the pool-name limit stays consistent across API versions. |
 | **Kueue** | [#21205](https://github.com/kubernetes-sigs/kueue/pull/21205) Make the scheduling simulator return the same interface in both build modes and no factory on error. [#21314](https://github.com/kubernetes-sigs/kueue/pull/21314) Extend CapacityBuffer controller tests to cover both workload update modes. |
 | **DeepSpeed** | [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) Prevent an install-time crash when CUDA-enabled PyTorch lacks the NCCL version binding. |
-| **AIBrix (vLLM ecosystem)** | [#3761](https://github.com/vllm-project/aibrix/pull/3761) Allocate unique RoleSet indices across StormService scale-out and rollouts. |
+| **VLLM-AIBrix** | [#3761](https://github.com/vllm-project/aibrix/pull/3761) Allocate unique RoleSet indices across StormService scale-out and rollouts. |
 | **Kubernetes Gateway API** | [#5525](https://github.com/kubernetes-sigs/gateway-api/pull/5525) Prevent nested backend reference fields from being dropped in generated CRD API docs. |
 
 ### Device Integrations
