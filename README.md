@@ -10,7 +10,7 @@ M.S. Candidate in Artificial Intelligence (3rd Year, 211 University, Beijing) ·
 
 | Project | Contribution |
 | :--- | :--- |
-| **OpenSandbox** | [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) Clean up background jobs after a PTY shell exits. [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) Clean up residual PTY jobs when the shell ignores `SIGHUP`. |
+| **OpenSandbox** | [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) Clean up background jobs after a PTY shell exits. [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) Clean up residual PTY jobs when the shell ignores `SIGHUP`. [#3925](https://github.com/opensandbox-group/OpenSandbox/pull/3925) Accept valid dotted Kubernetes PVC names without relaxing other volume name rules. |
 | **Docker Agent** | [#5182](https://github.com/docker/docker-agent/pull/5182) Coalesce streamed answer persistence writes to reduce runtime I/O overhead. |
 | **Orca** | [#68184](https://github.com/stablyai/orca/pull/68184) Remove a duplicate Zod copy from the Electron bundle so the build stays under its existing size limit. |
 | **MCP Go** | [#1445](https://github.com/mark3labs/mcp-go/pull/1445) Preserve active SSE sessions on duplicate session IDs. |
