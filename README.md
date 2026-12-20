@@ -10,7 +10,7 @@ M.S. Candidate in Artificial Intelligence (3rd Year, 211 University, Beijing) ·
 
 | Project | Contribution |
 | :--- | :--- |
-| **OpenSandbox** | [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) Clean up background jobs after a PTY shell exits. [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) Clean up residual PTY jobs when the shell ignores `SIGHUP`. [#3925](https://github.com/opensandbox-group/OpenSandbox/pull/3925) Accept valid dotted Kubernetes PVC names without relaxing other volume name rules. |
+| **OpenSandbox** | [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) Clean up background jobs after a PTY shell exits. [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) Clean up residual PTY jobs when the shell ignores `SIGHUP`. [#3925](https://github.com/opensandbox-group/OpenSandbox/pull/3925) Accept valid dotted Kubernetes PVC names without relaxing other volume name rules. [#3701](https://github.com/opensandbox-group/OpenSandbox/pull/3701) Correct snapshot inheritance options for Go and C#. |
 | **Docker Agent** | [#5182](https://github.com/docker/docker-agent/pull/5182) Coalesce streamed answer persistence writes to reduce runtime I/O overhead. |
 | **MCP Go** | [#1445](https://github.com/mark3labs/mcp-go/pull/1445) Preserve active SSE sessions on duplicate session IDs. |
 
@@ -21,7 +21,7 @@ M.S. Candidate in Artificial Intelligence (3rd Year, 211 University, Beijing) ·
 | **Kueue** | [#21205](https://github.com/kubernetes-sigs/kueue/pull/21205) Make the scheduling simulator return the same interface in both build modes and no factory on error. [#21314](https://github.com/kubernetes-sigs/kueue/pull/21314) Extend CapacityBuffer controller tests to cover both workload update modes. |
 | **VLLM-AIBrix** | [#3761](https://github.com/vllm-project/aibrix/pull/3761) Allocate unique RoleSet indices across StormService scale-out and rollouts. |
 | **Kubernetes** | [#144878](https://github.com/kubernetes/kubernetes/pull/144878) Remove an unnecessary dependency from the resource API and test that the pool-name limit stays consistent across API versions. |
-| **DeepSpeed** | [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) Prevent an install-time crash when CUDA-enabled PyTorch lacks the NCCL version binding. [#9299](https://github.com/deepspeedai/DeepSpeed/pull/9299) and [#9301](https://github.com/deepspeedai/DeepSpeed/pull/9301) bring the total to 3 merged PRs. |
+| **DeepSpeed** | [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) Prevent an install-time crash when CUDA-enabled PyTorch lacks the NCCL version binding. (3 merged PRs) |
 
 ### Developer Tools & Delivery
 
