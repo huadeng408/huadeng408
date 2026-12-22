@@ -46,9 +46,7 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 **llama.cpp** [#34465](https://github.com/ggml-org/llama.cpp/pull/34465) · Added OpenCL support for contiguous FP32 Leaky ReLU, verified against a CPU reference on Intel graphics.
 
-**DeepSpeed** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345) · Fixed AutoTP checkpoint loading for unlisted normalization layers, including GemmaRMSNorm; verified the loaded model’s output on CPU and RTX 4060.
-
-**DeepSpeed** [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) · Fixed installation when a CUDA build of PyTorch lacks the NCCL version binding. *4 merged PRs total.*
+**DeepSpeed** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345) · Fixed AutoTP checkpoint loading for GemmaRMSNorm and other unlisted normalization layers, validated on CPU and RTX 4060. [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) fixed NCCL build metadata. *4 merged PRs total.*
 
 ## Developer Tools & Delivery
 
