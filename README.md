@@ -44,7 +44,11 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 **Kubernetes** [#144878](https://github.com/kubernetes/kubernetes/pull/144878) · Removed a validation dependency from three resource API versions and added a test to keep the 253-character pool name limit consistent.
 
-**DeepSpeed** [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) · Fixed installation when a CUDA build of PyTorch lacks the NCCL version binding. *3 merged PRs total.*
+**llama.cpp** [#34465](https://github.com/ggml-org/llama.cpp/pull/34465) · Added OpenCL support for contiguous FP32 Leaky ReLU, verified against a CPU reference on Intel graphics.
+
+**DeepSpeed** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345) · Fixed AutoTP checkpoint loading for unlisted normalization layers, including GemmaRMSNorm; verified the loaded model’s output on CPU and RTX 4060.
+
+**DeepSpeed** [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) · Fixed installation when a CUDA build of PyTorch lacks the NCCL version binding. *4 merged PRs total.*
 
 ## Developer Tools & Delivery
 
