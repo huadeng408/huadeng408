@@ -21,6 +21,22 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 ## Agent Infrastructure
 
+### Kubernetes Ecosystem
+
+**K8s / Kubernetes** [#144878](https://github.com/kubernetes/kubernetes/pull/144878) · Removed a validation dependency from three resource API versions and verified the 253-character pool name limit. *1 merged PR.*
+
+**K8s / Kueue** [#21314](https://github.com/kubernetes-sigs/kueue/pull/21314) · Covered CapacityBuffer reconciliation under both workload patch modes. [#21205](https://github.com/kubernetes-sigs/kueue/pull/21205) aligned simulator factory return types. *2 merged PRs.*
+
+**K8s / Gateway API** [#5525](https://github.com/kubernetes-sigs/gateway-api/pull/5525) · Restored five missing fields in generated API reference documentation. *1 merged PR.*
+
+**K8s / kubeadm** [#3350](https://github.com/kubernetes/kubeadm/pull/3350) · Upgrade tests for workload continuity and reconciliation. *Open PR.*
+
+**K8s / Kubebuilder** [#6252](https://github.com/kubernetes-sigs/kubebuilder/pull/6252) · Configurable admission webhook timeouts in generated Helm charts. *Open PR.*
+
+**K8s / Agent Sandbox** [#2745](https://github.com/kubernetes-sigs/agent-sandbox/pull/2745) · SandboxClaim shutdown policy documentation (open); [#2750](https://github.com/kubernetes-sigs/agent-sandbox/pull/2750) proposes an opt-in lifecycle policy for deleted sandbox Pods (draft).
+
+### Docker Agent
+
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/stream-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/stream-still-light.svg">
@@ -30,9 +46,15 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 **Docker Agent** [#5182](https://github.com/docker/docker-agent/pull/5182) · Saved the first chunk immediately, then batched writes every 250 ms or 16 KiB. In a local SQLite test with 4,096 simulated chunks, writes to the assistant row fell **from 4,097 to 6**.
 
-**MCP Go** [#1445](https://github.com/mark3labs/mcp-go/pull/1445) · Registered SSE sessions atomically so a duplicate ID can’t disconnect the original client.
+**Docker Agent** [#5251](https://github.com/docker/docker-agent/pull/5251) · Exposed enabled inline skills as ACP slash commands, including command precedence and agent-switch refresh. *2 merged PRs total.*
 
 ## AI Infrastructure
+
+**DeepSpeed** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345) · Fixed AutoTP checkpoint loading for GemmaRMSNorm and other unlisted normalization layers, validated on CPU and RTX 4060. [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) fixed NCCL build metadata. *4 merged PRs total.*
+
+**SGLang** [#57831](https://github.com/sgl-project/sglang/pull/57831) · Fixed Ling3’s non-streaming tool-call parser to preserve surrounding text and match streaming whitespace handling; verified parity across 49 streaming chunkings. *1 merged PR.*
+
+**llama.cpp** [#34465](https://github.com/ggml-org/llama.cpp/pull/34465) · Added OpenCL support for contiguous FP32 Leaky ReLU, verified against a CPU reference on Intel graphics. [#35542](https://github.com/ggml-org/llama.cpp/pull/35542) added OpenCL support for F32 and F16 COL2IM_1D, reducing backend splits from 3 to 1 in a Qwen3-TTS layer test. *2 merged PRs total.*
 
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/roleset-still-dark.svg">
@@ -41,15 +63,7 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
   <img src="./assets/roleset-light.svg" width="100%" alt="AIBrix · All 64 records were processed once in a local scale-out replay.">
 </picture>
 
-**vLLM Project / AIBrix** [#3761](https://github.com/vllm-project/aibrix/pull/3761) · Prevented RoleSet index collisions during scale-out and rolling updates. In a local Kubernetes replay, the old controller skipped 32 records and duplicated 32. The fixed controller processed **all 64 exactly once**.
-
-**Kubernetes** [#144878](https://github.com/kubernetes/kubernetes/pull/144878) · Removed a validation dependency from three resource API versions and added a test to keep the 253-character pool name limit consistent.
-
-**SGLang** [#57831](https://github.com/sgl-project/sglang/pull/57831) · Fixed Ling3’s non-streaming tool-call parser to preserve surrounding text and match streaming whitespace handling; verified parity across 49 streaming chunkings.
-
-**llama.cpp** [#34465](https://github.com/ggml-org/llama.cpp/pull/34465) · Added OpenCL support for contiguous FP32 Leaky ReLU, verified against a CPU reference on Intel graphics.
-
-**DeepSpeed** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345) · Fixed AutoTP checkpoint loading for GemmaRMSNorm and other unlisted normalization layers, validated on CPU and RTX 4060. [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) fixed NCCL build metadata. *4 merged PRs total.*
+**vLLM Project / AIBrix** [#3761](https://github.com/vllm-project/aibrix/pull/3761) · Prevented RoleSet index collisions during scale-out and rolling updates. In a local Kubernetes replay, the old controller skipped 32 records and duplicated 32. The fixed controller processed **all 64 exactly once**. *1 merged PR.*
 
 ## Developer Tools & Delivery
 
