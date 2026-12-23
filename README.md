@@ -41,15 +41,15 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 **vLLM Project / AIBrix** [#3761](https://github.com/vllm-project/aibrix/pull/3761) · Prevented RoleSet index collisions during scale-out and rolling updates. In a local Kubernetes replay, the old controller skipped 32 records and duplicated 32. The fixed controller processed **all 64 exactly once**.
 
-## Developer Tools & Delivery
+## Systems & Reliability
 
-**ClickHouse** [#141292](https://github.com/ClickHouse/ClickHouse/pull/141292) · Stopped the async executor from logging client cancellations as server errors during scalar subqueries. In six test runs, the client still received code `735` and **extra error logs fell from 6 to 0**. *2 merged PRs total.*
+**ClickHouse** [#141292](https://github.com/ClickHouse/ClickHouse/pull/141292) · Fixed spurious server errors when clients cancelled scalar subqueries. All six test queries retained cancellation code `735`, with zero extra error logs. *2 merged PRs.*
 
-**Orca** [#68184](https://github.com/stablyai/orca/pull/68184) · Deduplicated Zod in the Electron main bundle to keep the profile worker under its original size limit.
+**Apache Dubbo** [#16788](https://github.com/apache/dubbo/pull/16788) · Fixed a Triple RPC readiness check that threw a NullPointerException before stream initialization. All 24 targeted tests passed.
 
-**OpenAI Codex Security** [#3609](https://github.com/openai/codex-security/pull/3609) · Updated CLI dry runs to explain which partial results Deep Scan can save at its cost limit. *3 merged PRs total.*
+**llm-d** [#5698](https://github.com/llm-d/llm-d-router/pull/5698) · Added opt-in graceful draining for standalone Envoy proxies. A 25-second stream completed during a Kubernetes rollout, alongside 209 successful concurrent short requests.
 
-*CI · [Spring Boot](https://github.com/spring-projects/spring-boot/pull/53184) &nbsp; · &nbsp; Docs · [Node.js](https://github.com/nodejs/node/pull/68247) · [Next.js](https://github.com/vercel/next.js/pull/103205)*
+**Home Assistant Core** · Added Bluetooth reachability diagnostics for [Medcom](https://github.com/home-assistant/core/pull/198169) and [Melnor](https://github.com/home-assistant/core/pull/198176), and [regression coverage](https://github.com/home-assistant/core/pull/198170) for device repair counters. *4 merged PRs.*
 
 ## Selected projects
 
