@@ -7,15 +7,16 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/opensandbox-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/opensandbox-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/opensandbox-dark.svg">
-  <img src="./assets/opensandbox-light.svg" width="100%" alt="OpenSandbox · 6 merged PRs covering process cleanup, Kubernetes PVC names, Pool capacity, CLI terminal recovery and documentation">
+  <img src="./assets/opensandbox-light.svg" width="100%" alt="OpenSandbox · 7 merged PRs covering process cleanup, Kubernetes PVC names, Pool capacity, long Pool names, CLI terminal recovery and documentation">
 </picture>
 
-| PR | OpenSandbox · 6 merged PRs |
+| PR | OpenSandbox · 7 merged PRs |
 | :--- | :--- |
 | [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) | **Process cleanup**<br>Reserved the Linux shell’s PID after exit so session deletion or restart could stop leftover jobs before PID reuse. |
 | [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) | **PTY shutdown**<br>Cleaned up jobs in separate process groups even when the shell ignored `SIGHUP`. |
 | [#3925](https://github.com/opensandbox-group/OpenSandbox/pull/3925) | **Kubernetes PVC names**<br>Accepted dotted PVC names such as `models.pvc` while keeping volume and pool naming rules intact. |
 | [#3966](https://github.com/opensandbox-group/OpenSandbox/pull/3966) | **Kubernetes Pool capacity**<br>Added a regression test to ensure a terminating warm Pod still occupies a capacity slot until it is removed. |
+| [#4018](https://github.com/opensandbox-group/OpenSandbox/pull/4018) | **Kubernetes Pool names**<br>Fixed warm Pod creation for Pool names exceeding 63 characters; verified 63-, 64-, and 253-character names on Kubernetes 1.33. |
 | [#4068](https://github.com/opensandbox-group/OpenSandbox/pull/4068) | **CLI terminal recovery**<br>Restored the local terminal when a remote PTY stopped responding. |
 | [#3701](https://github.com/opensandbox-group/OpenSandbox/pull/3701) | *Docs · Go and C# snapshot options.* |
 
