@@ -7,10 +7,10 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/opensandbox-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/opensandbox-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/opensandbox-dark.svg">
-  <img src="./assets/opensandbox-light.svg" width="100%" alt="OpenSandbox · 8 merged PRs covering process cleanup, Kubernetes PVC names, Pool capacity, long Pool names, CLI terminal recovery, Go SDK result decoding and documentation">
+  <img src="./assets/opensandbox-light.svg" width="100%" alt="OpenSandbox · 9 merged PRs covering process cleanup, Kubernetes PVC names, Pool capacity, long Pool names, CLI terminal recovery, Go SDK result decoding, readiness option validation and documentation">
 </picture>
 
-| PR | OpenSandbox · 8 merged PRs |
+| PR | OpenSandbox · 9 merged PRs |
 | :--- | :--- |
 | [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) | **Process cleanup**<br>Reserved the Linux shell’s PID after exit so session deletion or restart could stop leftover jobs before PID reuse. |
 | [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) | **PTY shutdown**<br>Cleaned up jobs in separate process groups even when the shell ignored `SIGHUP`. |
@@ -19,6 +19,7 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 | [#4018](https://github.com/opensandbox-group/OpenSandbox/pull/4018) | **Kubernetes Pool names**<br>Fixed warm Pod creation for Pool names exceeding 63 characters; verified 63-, 64-, and 253-character names on Kubernetes 1.33. |
 | [#4068](https://github.com/opensandbox-group/OpenSandbox/pull/4068) | **CLI terminal recovery**<br>Restored the local terminal when a remote PTY stopped responding. |
 | [#4091](https://github.com/opensandbox-group/OpenSandbox/pull/4091) | **Go SDK execution results**<br>Preserved JSON null as JSON text, distinct from an empty string; added regression coverage. |
+| [#4094](https://github.com/opensandbox-group/OpenSandbox/pull/4094) | **Go SDK resume validation**<br>Validated readiness option count before resuming a sandbox, aligning resume helpers with connection behavior. |
 | [#3701](https://github.com/opensandbox-group/OpenSandbox/pull/3701) | *Docs · Go and C# snapshot options.* |
 
 ## Agent Infrastructure
