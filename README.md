@@ -30,7 +30,7 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 - **K8s / Gateway API** [#5525](https://github.com/kubernetes-sigs/gateway-api/pull/5525) · Restored five missing fields in generated API reference documentation.
 
-**Docker Agent** [#5182](https://github.com/docker/docker-agent/pull/5182) · Saved the first chunk immediately, then batched writes every 250 ms or 16 KiB. In a local SQLite test with 4,096 simulated chunks, writes to the assistant row fell **from 4,097 to 6**. [#5251](https://github.com/docker/docker-agent/pull/5251) exposed enabled inline skills as ACP slash commands, including command precedence and agent-switch refresh. *2 merged PRs total.*
+**Docker Agent** [#5182](https://github.com/docker/docker-agent/pull/5182) · Saved the first chunk immediately, then batched writes every 250 ms or 16 KiB. In a local SQLite test with 4,096 simulated chunks, writes to the assistant row fell **from 4,097 to 6**. [#5251](https://github.com/docker/docker-agent/pull/5251) exposed enabled inline skills as ACP slash commands, including command precedence and agent-switch refresh. [#5287](https://github.com/docker/docker-agent/pull/5287) fixed nested remote replies in Lean and Full TUI so a child stream completes independently of its parent. *3 merged PRs total.*
 
 ## AI Infrastructure
 
@@ -38,7 +38,7 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 **SGLang** [#57831](https://github.com/sgl-project/sglang/pull/57831) · Fixed Ling3’s non-streaming tool-call parser to preserve surrounding text and match streaming whitespace handling; verified parity across 49 streaming chunkings.
 
-**llama.cpp** [#34465](https://github.com/ggml-org/llama.cpp/pull/34465) · Added OpenCL support for contiguous FP32 Leaky ReLU, verified against a CPU reference on Intel graphics. [#35542](https://github.com/ggml-org/llama.cpp/pull/35542) added OpenCL support for F32 and F16 COL2IM_1D, reducing backend splits from 3 to 1 in a Qwen3-TTS layer test. *2 merged PRs total.*
+**llama.cpp** [#34465](https://github.com/ggml-org/llama.cpp/pull/34465) · Added OpenCL support for contiguous FP32 Leaky ReLU, verified against a CPU reference on Intel graphics. [#35542](https://github.com/ggml-org/llama.cpp/pull/35542) added OpenCL support for F32 and F16 COL2IM_1D, reducing backend splits from 3 to 1 in a Qwen3-TTS layer test. [#35692](https://github.com/ggml-org/llama.cpp/pull/35692) added OpenCL FP32 reflection padding (PAD_REFLECT_1D), verified bit-for-bit across 5,124 cases and with identical audio for three TTS models. *3 merged PRs total.*
 
 **vLLM Project / AIBrix** [#3761](https://github.com/vllm-project/aibrix/pull/3761) · Prevented RoleSet index collisions during scale-out and rolling updates. In a local Kubernetes replay, the old controller skipped 32 records and duplicated 32. The fixed controller processed **all 64 exactly once**.
 
