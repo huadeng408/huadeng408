@@ -34,7 +34,7 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 - **K8s / Gateway API** [#5525](https://github.com/kubernetes-sigs/gateway-api/pull/5525) · Restored five missing fields in generated API reference documentation.
 
-- **K8s / Kubespray** [#13921](https://github.com/kubernetes-sigs/kubespray/pull/13921) · Removed the stale secondary NodeLocal DNS DaemonSet when secondary DNS was disabled; verified idempotent cleanup on a Kind cluster.
+- **K8s / Kubespray** [#13921](https://github.com/kubernetes-sigs/kubespray/pull/13921) · Removed the stale secondary NodeLocal DNS DaemonSet when secondary DNS was disabled; verified idempotent cleanup on a Kind cluster. [#13922](https://github.com/kubernetes-sigs/kubespray/pull/13922) migrated the adduser Molecule scenario to native Ansible inventory, preserving the rendered VM manifest and generated CI inventory. *2 merged PRs.*
 
 **Docker Agent** [#5182](https://github.com/docker/docker-agent/pull/5182) · Saved the first chunk immediately, then batched writes every 250 ms or 16 KiB. In a local SQLite test with 4,096 simulated chunks, writes to the assistant row fell **from 4,097 to 6**. [#5251](https://github.com/docker/docker-agent/pull/5251) exposed enabled inline skills as ACP slash commands, including command precedence and agent-switch refresh. [#5287](https://github.com/docker/docker-agent/pull/5287) fixed nested remote replies in Lean and Full TUI so a child stream completes independently of its parent. [#5288](https://github.com/docker/docker-agent/pull/5288) preserved unpriced usage across session reloads, compaction, API, and terminal cost displays, keeping explicitly free usage distinct. *4 merged PRs total.*
 
