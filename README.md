@@ -7,10 +7,10 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/opensandbox-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/opensandbox-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/opensandbox-dark.svg">
-  <img src="./assets/opensandbox-light.svg" width="100%" alt="OpenSandbox · 9 merged PRs covering process cleanup, Kubernetes PVC names, Pool capacity, long Pool names, CLI terminal recovery, Go SDK result decoding, readiness option validation and documentation">
+  <img src="./assets/opensandbox-light.svg" width="100%" alt="OpenSandbox · 11 merged PRs covering process cleanup, Kubernetes PVC names, Pool capacity, long Pool names, CLI terminal recovery, Go SDK result decoding, readiness option validation, SQL execution, CLI teardown and documentation">
 </picture>
 
-| PR | OpenSandbox · 9 merged PRs |
+| PR | OpenSandbox · 11 merged PRs |
 | :--- | :--- |
 | [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) | **Process cleanup**<br>Reserved the Linux shell’s PID after exit so session deletion or restart could stop leftover jobs before PID reuse. |
 | [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) | **PTY shutdown**<br>Cleaned up jobs in separate process groups even when the shell ignored `SIGHUP`. |
@@ -20,6 +20,8 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 | [#4068](https://github.com/opensandbox-group/OpenSandbox/pull/4068) | **CLI terminal recovery**<br>Restored the local terminal when a remote PTY stopped responding. |
 | [#4091](https://github.com/opensandbox-group/OpenSandbox/pull/4091) | **Go SDK execution results**<br>Preserved JSON null as JSON text, distinct from an empty string; added regression coverage. |
 | [#4094](https://github.com/opensandbox-group/OpenSandbox/pull/4094) | **Go SDK resume validation**<br>Validated readiness option count before resuming a sandbox, aligning resume helpers with connection behavior. |
+| [#4133](https://github.com/opensandbox-group/OpenSandbox/pull/4133) | **SQL execution**<br>Returned rows for SQL queries preceded by ordinary comments while preserving existing `WITH` routing. |
+| [#4135](https://github.com/opensandbox-group/OpenSandbox/pull/4135) | **CLI teardown**<br>Limited terminal cleanup's HTTP timeout to two seconds to reduce waits on unresponsive servers. |
 | [#3701](https://github.com/opensandbox-group/OpenSandbox/pull/3701) | *Docs · Go and C# snapshot options.* |
 
 ## Agent Infrastructure
@@ -32,6 +34,8 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 - **K8s / Gateway API** [#5525](https://github.com/kubernetes-sigs/gateway-api/pull/5525) · Restored five missing fields in generated API reference documentation.
 
+- **K8s / Kubespray** [#13921](https://github.com/kubernetes-sigs/kubespray/pull/13921) · Removed the stale secondary NodeLocal DNS DaemonSet when secondary DNS was disabled; verified idempotent cleanup on a Kind cluster.
+
 **Docker Agent** [#5182](https://github.com/docker/docker-agent/pull/5182) · Saved the first chunk immediately, then batched writes every 250 ms or 16 KiB. In a local SQLite test with 4,096 simulated chunks, writes to the assistant row fell **from 4,097 to 6**. [#5251](https://github.com/docker/docker-agent/pull/5251) exposed enabled inline skills as ACP slash commands, including command precedence and agent-switch refresh. [#5287](https://github.com/docker/docker-agent/pull/5287) fixed nested remote replies in Lean and Full TUI so a child stream completes independently of its parent. [#5288](https://github.com/docker/docker-agent/pull/5288) preserved unpriced usage across session reloads, compaction, API, and terminal cost displays, keeping explicitly free usage distinct. *4 merged PRs total.*
 
 ## AI Infrastructure
@@ -40,7 +44,7 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 **SGLang** [#57831](https://github.com/sgl-project/sglang/pull/57831) · Fixed Ling3’s non-streaming tool-call parser to preserve surrounding text and match streaming whitespace handling; verified parity across 49 streaming chunkings.
 
-**llama.cpp** [#34465](https://github.com/ggml-org/llama.cpp/pull/34465) · Added OpenCL support for contiguous FP32 Leaky ReLU, verified against a CPU reference on Intel graphics. [#35542](https://github.com/ggml-org/llama.cpp/pull/35542) added OpenCL support for F32 and F16 COL2IM_1D, reducing backend splits from 3 to 1 in a Qwen3-TTS layer test. [#35692](https://github.com/ggml-org/llama.cpp/pull/35692) added OpenCL FP32 reflection padding (PAD_REFLECT_1D), verified bit-for-bit across 5,124 cases and with identical audio for three TTS models. *3 merged PRs total.*
+**llama.cpp** [#34465](https://github.com/ggml-org/llama.cpp/pull/34465) · Added OpenCL support for contiguous FP32 Leaky ReLU, verified against a CPU reference on Intel graphics. [#35542](https://github.com/ggml-org/llama.cpp/pull/35542) added OpenCL support for F32 and F16 COL2IM_1D, reducing backend splits from 3 to 1 in a Qwen3-TTS layer test. [#35692](https://github.com/ggml-org/llama.cpp/pull/35692) added OpenCL FP32 reflection padding (PAD_REFLECT_1D), verified bit-for-bit across 5,124 cases and with identical audio for three TTS models. [#35763](https://github.com/ggml-org/llama.cpp/pull/35763) added OpenCL support for contiguous F32 average and max POOL_2D, validated against CPU on Intel graphics. *4 merged PRs total.*
 
 **vLLM Project / AIBrix** [#3761](https://github.com/vllm-project/aibrix/pull/3761) · Prevented RoleSet index collisions during scale-out and rolling updates. In a local Kubernetes replay, the old controller skipped 32 records and duplicated 32. The fixed controller processed **all 64 exactly once**.
 
