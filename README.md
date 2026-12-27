@@ -35,7 +35,7 @@ A failed snapshot could leave the source container paused. I made the controller
 </details>
 
 **Docker Agent** · 4 merged PRs<br>
-Batching writes after the first chunk cut updates to the assistant row **from 4,097 to 6** in a local SQLite test with 4,096 simulated chunks [#5182](https://github.com/docker/docker-agent/pull/5182). Nested replies can now finish while the parent is still streaming [#5287](https://github.com/docker/docker-agent/pull/5287).
+Batching writes after the first chunk cut updates to the assistant row **from 4,097 to 6** in a SQLite test with 4,096 simulated chunks [#5182](https://github.com/docker/docker-agent/pull/5182). Nested replies can now finish while the parent is still streaming [#5287](https://github.com/docker/docker-agent/pull/5287).
 
 **Kubernetes** [#144878](https://github.com/kubernetes/kubernetes/pull/144878) · Removed a validation dependency from three resource API versions and added a regression test for the 253-character pool name limit.
 
