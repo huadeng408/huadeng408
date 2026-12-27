@@ -1,7 +1,6 @@
 # Yuanchen Peng
 
-**Go & AI Backend** · Inference Systems & Agent Runtimes<br>
-**[llama.cpp](https://github.com/ggml-org/llama.cpp/pull/35794): 4.9× faster** OpenCL max pooling in an operator benchmark · **[Docker Agent](https://github.com/docker/docker-agent/pull/5182): 4,097 → 6** SQLite row updates in a streaming test
+**Go & AI Backend** · Inference Systems & Agent Runtimes
 
 M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
