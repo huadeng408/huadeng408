@@ -1,67 +1,97 @@
 # Yuanchen Peng
 
-**Go & AI Backend / Agent Infrastructure**<br>
-M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
+**Go & AI Backend** · Agent Infra & AI Infra<br>
+**[OpenSandbox #3999](https://github.com/opensandbox-group/OpenSandbox/pull/3999)** · Snapshot recovery now survives Kubernetes controller restarts.<br>
+**SGLang** tool-call parsing · **DeepSpeed** checkpoint loading · **llama.cpp** OpenCL kernels
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/opensandbox-still-dark.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/opensandbox-still-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/opensandbox-dark.svg">
-  <img src="./assets/opensandbox-light.svg" width="100%" alt="OpenSandbox · 11 merged PRs covering process cleanup, Kubernetes PVC names, Pool capacity, long Pool names, CLI terminal recovery, Go SDK result decoding, readiness option validation, SQL execution, CLI teardown and documentation">
+  <source media="(max-width: 951px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/agent-small-still-dark.svg">
+  <source media="(max-width: 951px) and (prefers-reduced-motion: reduce)" srcset="./assets/agent-small-still-light.svg">
+  <source media="(max-width: 951px) and (prefers-color-scheme: dark)" srcset="./assets/agent-small-dark.svg">
+  <source media="(max-width: 951px)" srcset="./assets/agent-small-light.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/agent-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/agent-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/agent-dark.svg">
+  <img src="./assets/agent-light.svg" width="100%" alt="Agent Infra · OpenSandbox · 13 merged PRs. A terminal inside a glass sandbox.">
 </picture>
 
-| PR | OpenSandbox · 11 merged PRs |
+**Recovering from failed snapshots**<br>
+A failed snapshot could leave the source container paused. I made the controller wait for the unpause job and persist the source Pod UID and recovery state across restarts.
+
+| PR | OpenSandbox · 13 merged PRs |
 | :--- | :--- |
-| [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) | **Process cleanup**<br>Reserved the Linux shell’s PID after exit so session deletion or restart could stop leftover jobs before PID reuse. |
-| [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) | **PTY shutdown**<br>Cleaned up jobs in separate process groups even when the shell ignored `SIGHUP`. |
-| [#3925](https://github.com/opensandbox-group/OpenSandbox/pull/3925) | **Kubernetes PVC names**<br>Accepted dotted PVC names such as `models.pvc` while keeping volume and pool naming rules intact. |
-| [#3966](https://github.com/opensandbox-group/OpenSandbox/pull/3966) | **Kubernetes Pool capacity**<br>Added a regression test to ensure a terminating warm Pod still occupies a capacity slot until it is removed. |
-| [#4018](https://github.com/opensandbox-group/OpenSandbox/pull/4018) | **Kubernetes Pool names**<br>Fixed warm Pod creation for Pool names exceeding 63 characters; verified 63-, 64-, and 253-character names on Kubernetes 1.33. |
-| [#4068](https://github.com/opensandbox-group/OpenSandbox/pull/4068) | **CLI terminal recovery**<br>Restored the local terminal when a remote PTY stopped responding. |
-| [#4091](https://github.com/opensandbox-group/OpenSandbox/pull/4091) | **Go SDK execution results**<br>Preserved JSON null as JSON text, distinct from an empty string; added regression coverage. |
-| [#4094](https://github.com/opensandbox-group/OpenSandbox/pull/4094) | **Go SDK resume validation**<br>Validated readiness option count before resuming a sandbox, aligning resume helpers with connection behavior. |
-| [#4133](https://github.com/opensandbox-group/OpenSandbox/pull/4133) | **SQL execution**<br>Returned rows for SQL queries preceded by ordinary comments while preserving existing `WITH` routing. |
-| [#4135](https://github.com/opensandbox-group/OpenSandbox/pull/4135) | **CLI teardown**<br>Limited terminal cleanup's HTTP timeout to two seconds to reduce waits on unresponsive servers. |
-| [#3701](https://github.com/opensandbox-group/OpenSandbox/pull/3701) | *Docs · Go and C# snapshot options.* |
+| [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) | **Process cleanup** · Reserved the shell PID until cleanup and stopped orphaned jobs across process groups, even when the shell ignored `SIGHUP`. |
+| [#3925](https://github.com/opensandbox-group/OpenSandbox/pull/3925) [#4018](https://github.com/opensandbox-group/OpenSandbox/pull/4018) | **Kubernetes compatibility** · Accepted dotted PVC names like `models.pvc` and fixed warm Pod creation for Pool names up to 253 characters. |
+| [#4168](https://github.com/opensandbox-group/OpenSandbox/pull/4168) | **Python SDK** · Fixed an overflow that could interrupt retries before the backoff limit took effect. |
 
-## Agent Infrastructure
+<details>
+<summary>7 more OpenSandbox PRs · CLI, Go SDK, SQL, tests and docs</summary>
 
-**Kubernetes Ecosystem**
+- **CLI** · Restored the terminal when a remote PTY stalled [#4068](https://github.com/opensandbox-group/OpenSandbox/pull/4068) and capped the cleanup request timeout at two seconds [#4135](https://github.com/opensandbox-group/OpenSandbox/pull/4135).
+- **Go SDK** · Preserved JSON `null` as distinct from an empty string [#4091](https://github.com/opensandbox-group/OpenSandbox/pull/4091) and checked readiness options before resuming a sandbox [#4094](https://github.com/opensandbox-group/OpenSandbox/pull/4094).
+- **SQL** · Fixed queries that lost their results when a comment preceded the statement [#4133](https://github.com/opensandbox-group/OpenSandbox/pull/4133).
+- **Tests and docs** · Covered Pool capacity during Pod termination [#3966](https://github.com/opensandbox-group/OpenSandbox/pull/3966) and corrected snapshot options in the Go and C# guides [#3701](https://github.com/opensandbox-group/OpenSandbox/pull/3701).
 
-- **K8s / Kubernetes** [#144878](https://github.com/kubernetes/kubernetes/pull/144878) · Removed a validation dependency from three resource API versions and verified the 253-character pool name limit.
+</details>
 
-- **K8s / Kueue** [#21314](https://github.com/kubernetes-sigs/kueue/pull/21314) · Covered CapacityBuffer reconciliation under both workload patch modes. [#21205](https://github.com/kubernetes-sigs/kueue/pull/21205) aligned simulator factory return types. *2 merged PRs.*
+**Docker Agent** · 4 merged PRs<br>
+Batching writes after the first chunk cut updates to the assistant row **from 4,097 to 6** in a local SQLite test with 4,096 simulated chunks [#5182](https://github.com/docker/docker-agent/pull/5182). Nested replies can now finish while the parent is still streaming [#5287](https://github.com/docker/docker-agent/pull/5287).
 
-- **K8s / Gateway API** [#5525](https://github.com/kubernetes-sigs/gateway-api/pull/5525) · Restored five missing fields in generated API reference documentation.
+**Kubernetes** [#144878](https://github.com/kubernetes/kubernetes/pull/144878) · Removed a validation dependency from three resource API versions and added a regression test for the 253-character pool name limit.
 
-- **K8s / Kubespray** [#13921](https://github.com/kubernetes-sigs/kubespray/pull/13921) · Removed the stale secondary NodeLocal DNS DaemonSet when secondary DNS was disabled; verified idempotent cleanup on a Kind cluster. [#13922](https://github.com/kubernetes-sigs/kubespray/pull/13922) migrated the adduser Molecule scenario to native Ansible inventory, preserving the rendered VM manifest and generated CI inventory. *2 merged PRs.*
+<details>
+<summary>8 more PRs · Docker Agent and the Kubernetes ecosystem</summary>
 
-- **K8s / Kind** [#4344](https://github.com/kubernetes-sigs/kind/pull/4344) · Updated WSL2 session affinity guidance after checking 98 released kernel configurations and validating module availability on WSL2.
+- **Docker Agent** · Exposed inline skills as ACP slash commands [#5251](https://github.com/docker/docker-agent/pull/5251) and preserved the distinction between unpriced and free usage across session reloads [#5288](https://github.com/docker/docker-agent/pull/5288).
+- **Kubespray** · Removed a stale DaemonSet when secondary NodeLocal DNS was disabled [#13921](https://github.com/kubernetes-sigs/kubespray/pull/13921) and migrated a Molecule scenario to native Ansible inventory [#13922](https://github.com/kubernetes-sigs/kubespray/pull/13922).
+- **Kueue** · Tested CapacityBuffer reconciliation in both workload patch modes [#21314](https://github.com/kubernetes-sigs/kueue/pull/21314) and aligned the simulator factory return types [#21205](https://github.com/kubernetes-sigs/kueue/pull/21205).
+- **Docs** · Gateway API [#5525](https://github.com/kubernetes-sigs/gateway-api/pull/5525) · Kind [#4344](https://github.com/kubernetes-sigs/kind/pull/4344).
 
-**Docker Agent** [#5182](https://github.com/docker/docker-agent/pull/5182) · Saved the first chunk immediately, then batched writes every 250 ms or 16 KiB. In a local SQLite test with 4,096 simulated chunks, writes to the assistant row fell **from 4,097 to 6**. [#5251](https://github.com/docker/docker-agent/pull/5251) exposed enabled inline skills as ACP slash commands, including command precedence and agent-switch refresh. [#5287](https://github.com/docker/docker-agent/pull/5287) fixed nested remote replies in Lean and Full TUI so a child stream completes independently of its parent. [#5288](https://github.com/docker/docker-agent/pull/5288) preserved unpriced usage across session reloads, compaction, API, and terminal cost displays, keeping explicitly free usage distinct. *4 merged PRs total.*
+</details>
 
-## AI Infrastructure
+**[CodeOps-Agent](https://github.com/huadeng408/CodeOps-Agent)** · A coding agent that checks file and shell permissions in Go and resumes interrupted tasks from LangGraph checkpoints.
 
-**DeepSpeed** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345) · Fixed AutoTP checkpoint loading for GemmaRMSNorm and other unlisted normalization layers, validated on CPU and RTX 4060. [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300) fixed NCCL build metadata. *4 merged PRs total.*
+<picture>
+  <source media="(max-width: 951px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/ai-small-still-dark.svg">
+  <source media="(max-width: 951px) and (prefers-reduced-motion: reduce)" srcset="./assets/ai-small-still-light.svg">
+  <source media="(max-width: 951px) and (prefers-color-scheme: dark)" srcset="./assets/ai-small-dark.svg">
+  <source media="(max-width: 951px)" srcset="./assets/ai-small-light.svg">
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/ai-still-dark.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/ai-still-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/ai-dark.svg">
+  <img src="./assets/ai-light.svg" width="100%" alt="AI Infra · SGLang, DeepSpeed and llama.cpp. A GPU built from layers of glass.">
+</picture>
 
-**SGLang** [#57831](https://github.com/sgl-project/sglang/pull/57831) · Fixed Ling3’s non-streaming tool-call parser to preserve surrounding text and match streaming whitespace handling; verified parity across 49 streaming chunkings.
+**SGLang** [#57831](https://github.com/sgl-project/sglang/pull/57831) · Fixed the Ling3 parser so it keeps text between and after tool calls. Streaming and non-streaming text matched across **49 chunking patterns**.
 
-**llama.cpp** [#34465](https://github.com/ggml-org/llama.cpp/pull/34465) · Added OpenCL support for contiguous FP32 Leaky ReLU, verified against a CPU reference on Intel graphics. [#35542](https://github.com/ggml-org/llama.cpp/pull/35542) added OpenCL support for F32 and F16 COL2IM_1D, reducing backend splits from 3 to 1 in a Qwen3-TTS layer test. [#35692](https://github.com/ggml-org/llama.cpp/pull/35692) added OpenCL FP32 reflection padding (PAD_REFLECT_1D), verified bit-for-bit across 5,124 cases and with identical audio for three TTS models. [#35763](https://github.com/ggml-org/llama.cpp/pull/35763) added OpenCL support for contiguous F32 average and max POOL_2D, validated against CPU on Intel graphics. [#35794](https://github.com/ggml-org/llama.cpp/pull/35794) optimized 128-wide OpenCL max pooling using subgroups, validated on Adreno 619, 840, and 850 GPUs. [#35878](https://github.com/ggml-org/llama.cpp/pull/35878) added OpenCL F32 average and max POOL_1D, reducing scheduler splits from 3 to 1 across ten model-shaped graphs; validated on Intel and Adreno GPUs. *6 merged PRs total.*
+**DeepSpeed** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345) · Fixed AutoTP checkpoint loading for normalization layers such as `GemmaRMSNorm`. A two-shard inference test matched the reference output on **CPU and an RTX 4060**. *4 merged PRs total.*
 
-**vLLM Project / AIBrix** [#3761](https://github.com/vllm-project/aibrix/pull/3761) · Prevented RoleSet index collisions during scale-out and rolling updates. In a local Kubernetes replay, the old controller skipped 32 records and duplicated 32. The fixed controller processed **all 64 exactly once**.
+| PR | llama.cpp · 6 merged PRs |
+| :--- | :--- |
+| [#35794](https://github.com/ggml-org/llama.cpp/pull/35794) | **OpenCL max pooling** · Parallelized 128-wide windows with subgroups. One Intel GPU benchmark went **from 7.70 to 1.58 ms** per run (`8192×4×512×1`). |
+| [#35878](https://github.com/ggml-org/llama.cpp/pull/35878) | **1D pooling** · Kept supported operations on the GPU. Scheduler splits dropped **from 3 to 1** on ten synthetic graphs with matching output checksums. |
+| [#35692](https://github.com/ggml-org/llama.cpp/pull/35692) | **Reflection padding** · All **5,124** OpenCL cases matched the reference bit for bit. Three text-to-speech models produced identical audio. |
 
-## Systems & Reliability
+<details>
+<summary>6 more PRs · llama.cpp and DeepSpeed</summary>
 
-**ClickHouse** [#141292](https://github.com/ClickHouse/ClickHouse/pull/141292) · Fixed spurious server errors when clients cancelled scalar subqueries. All six test queries retained cancellation code `735`, with zero extra error logs. *2 merged PRs.*
+- **llama.cpp** · Added OpenCL kernels for `COL2IM_1D` [#35542](https://github.com/ggml-org/llama.cpp/pull/35542), 2D pooling [#35763](https://github.com/ggml-org/llama.cpp/pull/35763) and Leaky ReLU [#34465](https://github.com/ggml-org/llama.cpp/pull/34465).
+- **DeepSpeed** · Fixed the build metadata probe when PyTorch lacks the NCCL version binding [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300). Docs [#9299](https://github.com/deepspeedai/DeepSpeed/pull/9299) and [#9301](https://github.com/deepspeedai/DeepSpeed/pull/9301).
 
-**Apache Dubbo** [#16788](https://github.com/apache/dubbo/pull/16788) · Fixed a Triple RPC readiness check that threw a NullPointerException before stream initialization. All 24 targeted tests passed.
+</details>
 
-**llm-d** [#5698](https://github.com/llm-d/llm-d-router/pull/5698) · Added opt-in graceful draining for standalone Envoy proxies. A 25-second stream completed during a Kubernetes rollout, alongside 209 successful concurrent short requests.
+**llm-d Router** [#5698](https://github.com/llm-d/llm-d-router/pull/5698) · Added opt-in connection draining for standalone Envoy proxies. In a local Kubernetes rollout, a **25-second stream** completed without interruption and **209 of 209** concurrent short requests succeeded.
 
-**Home Assistant Core** · Added Bluetooth reachability diagnostics for [Medcom](https://github.com/home-assistant/core/pull/198169) and [Melnor](https://github.com/home-assistant/core/pull/198176), and [regression coverage](https://github.com/home-assistant/core/pull/198170) for device repair counters. *4 merged PRs.*
+**[RAG-High-Availability](https://github.com/huadeng408/RAG-High-Availability)** · A retrieval service that indexes private documents in the background, combines keyword and vector search, and cites source pages in its answers.
 
-## Selected projects
+<details>
+<summary>More systems work · ClickHouse, Apache Dubbo and others</summary>
 
-**[CodeOps-Agent](https://github.com/huadeng408/CodeOps-Agent)** checks tool permissions in Go and uses LangGraph to resume interrupted coding tasks.
+- **ClickHouse** · Stopped reporting cancelled scalar subqueries as server errors [#141292](https://github.com/ClickHouse/ClickHouse/pull/141292) and fixed a race in an MSSQL gateway test [#141286](https://github.com/ClickHouse/ClickHouse/pull/141286).
+- **Apache Dubbo** · Fixed a Triple RPC readiness check that could throw before the stream initialized [#16788](https://github.com/apache/dubbo/pull/16788).
+- **AIBrix** · Prevented RoleSet index collisions during scale-out and rolling updates [#3761](https://github.com/vllm-project/aibrix/pull/3761).
+- **Home Assistant Core** · Added Bluetooth diagnostics [#198169](https://github.com/home-assistant/core/pull/198169) [#198176](https://github.com/home-assistant/core/pull/198176), tested repair counters [#198170](https://github.com/home-assistant/core/pull/198170) and refactored Shelly light descriptions [#198177](https://github.com/home-assistant/core/pull/198177).
 
-**[RAG-High-Availability](https://github.com/huadeng408/RAG-High-Availability)** indexes files in the background, combines keyword and vector search, and cites source pages.
+</details>
+
+M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
