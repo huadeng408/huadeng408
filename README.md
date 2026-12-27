@@ -4,6 +4,8 @@
 **[OpenSandbox #3999](https://github.com/opensandbox-group/OpenSandbox/pull/3999)** · Snapshot recovery now survives Kubernetes controller restarts.<br>
 **SGLang** tool-call parsing · **DeepSpeed** checkpoint loading · **llama.cpp** OpenCL kernels
 
+M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
+
 <picture>
   <source media="(max-width: 951px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/agent-small-still-dark.svg">
   <source media="(max-width: 951px) and (prefers-reduced-motion: reduce)" srcset="./assets/agent-small-still-light.svg">
@@ -93,5 +95,3 @@ Batching writes after the first chunk cut updates to the assistant row **from 4,
 - **Home Assistant Core** · Added Bluetooth diagnostics [#198169](https://github.com/home-assistant/core/pull/198169) [#198176](https://github.com/home-assistant/core/pull/198176), tested repair counters [#198170](https://github.com/home-assistant/core/pull/198170) and refactored Shelly light descriptions [#198177](https://github.com/home-assistant/core/pull/198177).
 
 </details>
-
-M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
