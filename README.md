@@ -35,8 +35,8 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 </details>
 
-**Docker Agent** · 4 merged PRs<br>
-Batching writes after the first chunk cut updates to the assistant row **from 4,097 to 6** in a SQLite test with 4,096 simulated chunks [#5182](https://github.com/docker/docker-agent/pull/5182). Nested replies can now finish while the parent is still streaming [#5287](https://github.com/docker/docker-agent/pull/5287). Exposed inline skills as ACP slash commands [#5251](https://github.com/docker/docker-agent/pull/5251) and preserved unpriced usage across session reloads [#5288](https://github.com/docker/docker-agent/pull/5288).
+**Docker Agent** · 5 merged PRs<br>
+Batching writes after the first chunk cut updates to the assistant row **from 4,097 to 6** in a SQLite test with 4,096 simulated chunks [#5182](https://github.com/docker/docker-agent/pull/5182). Nested replies can now finish while the parent is still streaming [#5287](https://github.com/docker/docker-agent/pull/5287). Exposed inline skills as ACP slash commands [#5251](https://github.com/docker/docker-agent/pull/5251) and preserved unpriced usage across session reloads [#5288](https://github.com/docker/docker-agent/pull/5288). Ensured Zed receives ACP slash commands after session creation [#5339](https://github.com/docker/docker-agent/pull/5339).
 
 **Kubernetes & ecosystem** · 7 merged PRs
 
@@ -61,8 +61,8 @@ Batching writes after the first chunk cut updates to the assistant row **from 4,
   <img src="./assets/ai-light.svg" width="100%" alt="AI Infra · SGLang, DeepSpeed and llama.cpp. A GPU built from layers of glass.">
 </picture>
 
-**DeepSpeed** · 4 merged PRs<br>
-Fixed AutoTP checkpoint loading that left unrecognized normalization weights unloaded, including `GemmaRMSNorm`. A two-shard GemmaRMSNorm test matched reference inference on **CPU and an RTX 4060** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345). Fixed a build metadata probe when PyTorch lacks the NCCL version binding [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300).
+**DeepSpeed** · 5 merged PRs<br>
+Fixed AutoTP checkpoint loading that left unrecognized normalization weights unloaded, including `GemmaRMSNorm`. A two-shard GemmaRMSNorm test matched reference inference on **CPU and an RTX 4060** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345). Optimized selective AutoEP checkpoint loading, cutting read syscall volume from **95.22 MB to 1.30 MB** and median consolidation time from 1.024 s to 0.679 s in a 40-expert benchmark [#9375](https://github.com/deepspeedai/DeepSpeed/pull/9375). Fixed a build metadata probe when PyTorch lacks the NCCL version binding [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300).
 
 **SGLang** [#57831](https://github.com/sgl-project/sglang/pull/57831) · Fixed the Ling3 parser so it keeps text between and after tool calls. Streaming and non-streaming text matched across **49 chunking patterns**.
 
