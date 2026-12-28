@@ -12,10 +12,10 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/agent-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/agent-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/agent-dark.svg">
-  <img src="./assets/agent-light.svg" width="100%" alt="Agent Infra · OpenSandbox · 13 merged PRs. A terminal inside a glass sandbox.">
+  <img src="./assets/agent-light.svg" width="100%" alt="Agent Infra · OpenSandbox · 14 merged PRs. A terminal inside a glass sandbox.">
 </picture>
 
-**OpenSandbox** · 13 merged PRs
+**OpenSandbox** · 14 merged PRs
 
 [**#3999**](https://github.com/opensandbox-group/OpenSandbox/pull/3999) · Made failed-snapshot recovery restart-safe, waiting for source-container unpause recovery before finalizing the failure.
 
@@ -24,6 +24,7 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 | [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) | **Process cleanup** · Reserved the shell PID until cleanup and stopped orphaned jobs across process groups, even when the shell ignored `SIGHUP`. |
 | [#3925](https://github.com/opensandbox-group/OpenSandbox/pull/3925) [#4018](https://github.com/opensandbox-group/OpenSandbox/pull/4018) | **Kubernetes compatibility** · Accepted dotted PVC names and fixed warm Pod creation for Pool names up to 253 characters. |
 | [#4168](https://github.com/opensandbox-group/OpenSandbox/pull/4168) | **Python SDK** · Prevented retry backoff overflow. |
+| [#4167](https://github.com/opensandbox-group/OpenSandbox/pull/4167) | **Resource limits** · Preserved exact CPU limits at nanocore precision. |
 
 <details>
 <summary>Other OpenSandbox contributions</summary>
