@@ -36,8 +36,8 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 
 </details>
 
-**Docker Agent** · 5 merged PRs<br>
-Batching writes after the first chunk cut updates to the assistant row **from 4,097 to 6** in a SQLite test with 4,096 simulated chunks [#5182](https://github.com/docker/docker-agent/pull/5182). Nested replies can now finish while the parent is still streaming [#5287](https://github.com/docker/docker-agent/pull/5287). Exposed inline skills as ACP slash commands [#5251](https://github.com/docker/docker-agent/pull/5251) and preserved unpriced usage across session reloads [#5288](https://github.com/docker/docker-agent/pull/5288). Ensured Zed receives ACP slash commands after session creation [#5339](https://github.com/docker/docker-agent/pull/5339).
+**Docker Agent** · 6 merged PRs<br>
+Batching writes after the first chunk cut updates to the assistant row **from 4,097 to 6** in a SQLite test with 4,096 simulated chunks [#5182](https://github.com/docker/docker-agent/pull/5182). Nested replies can now finish while the parent is still streaming [#5287](https://github.com/docker/docker-agent/pull/5287). Exposed inline skills as ACP slash commands [#5251](https://github.com/docker/docker-agent/pull/5251) and preserved unpriced usage across session reloads [#5288](https://github.com/docker/docker-agent/pull/5288). Ensured Zed receives ACP slash commands after session creation [#5339](https://github.com/docker/docker-agent/pull/5339). LSP rename now reports the files and edit counts already applied if a later workspace edit fails [#5418](https://github.com/docker/docker-agent/pull/5418).
 
 **Kubernetes & ecosystem** · 8 merged PRs
 
