@@ -39,12 +39,12 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 **Docker Agent** · 5 merged PRs<br>
 Batching writes after the first chunk cut updates to the assistant row **from 4,097 to 6** in a SQLite test with 4,096 simulated chunks [#5182](https://github.com/docker/docker-agent/pull/5182). Nested replies can now finish while the parent is still streaming [#5287](https://github.com/docker/docker-agent/pull/5287). Exposed inline skills as ACP slash commands [#5251](https://github.com/docker/docker-agent/pull/5251) and preserved unpriced usage across session reloads [#5288](https://github.com/docker/docker-agent/pull/5288). Ensured Zed receives ACP slash commands after session creation [#5339](https://github.com/docker/docker-agent/pull/5339).
 
-**Kubernetes & ecosystem** · 7 merged PRs
+**Kubernetes & ecosystem** · 8 merged PRs
 
 | Project | Contributions |
 | :--- | :--- |
 | Kubernetes | Removed a validation dependency from three resource API versions and tested the 253-character pool name limit [#144878](https://github.com/kubernetes/kubernetes/pull/144878). |
-| Kubespray | Removed stale secondary NodeLocal DNS DaemonSets [#13921](https://github.com/kubernetes-sigs/kubespray/pull/13921) and migrated Molecule to native Ansible inventory [#13922](https://github.com/kubernetes-sigs/kubespray/pull/13922). |
+| Kubespray | Removed stale secondary NodeLocal DNS DaemonSets [#13921](https://github.com/kubernetes-sigs/kubespray/pull/13921), migrated Molecule to native Ansible inventory [#13922](https://github.com/kubernetes-sigs/kubespray/pull/13922), and centralized Youki, runc and Kata runtime binary paths to simplify reset [#13926](https://github.com/kubernetes-sigs/kubespray/pull/13926). |
 | Kueue | Tested CapacityBuffer reconciliation in both workload patch modes [#21314](https://github.com/kubernetes-sigs/kueue/pull/21314) and aligned simulator factory return types [#21205](https://github.com/kubernetes-sigs/kueue/pull/21205). |
 | Gateway API | Updated CRD reference generation depth [#5525](https://github.com/kubernetes-sigs/gateway-api/pull/5525). |
 | Kind | Updated WSL2 session-affinity kernel guidance [#4344](https://github.com/kubernetes-sigs/kind/pull/4344). |
