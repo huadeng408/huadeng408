@@ -62,8 +62,8 @@ Batching writes after the first chunk cut updates to the assistant row **from 4,
   <img src="./assets/ai-light.svg" width="100%" alt="AI Infra · SGLang, DeepSpeed and llama.cpp. A GPU built from layers of glass.">
 </picture>
 
-**DeepSpeed** · 5 merged PRs<br>
-Fixed AutoTP checkpoint loading that left unrecognized normalization weights unloaded, including `GemmaRMSNorm`. A two-shard GemmaRMSNorm test matched reference inference on **CPU and an RTX 4060** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345). Optimized selective AutoEP checkpoint loading, cutting read syscall volume from **95.22 MB to 1.30 MB** and median consolidation time from 1.024 s to 0.679 s in a 40-expert benchmark [#9375](https://github.com/deepspeedai/DeepSpeed/pull/9375). Fixed a build metadata probe when PyTorch lacks the NCCL version binding [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300).
+**DeepSpeed** · 6 merged PRs<br>
+Fixed AutoTP checkpoint loading that left unrecognized normalization weights unloaded, including `GemmaRMSNorm`. A two-shard GemmaRMSNorm test matched reference inference on **CPU and an RTX 4060** [#9345](https://github.com/deepspeedai/DeepSpeed/pull/9345). Optimized selective AutoEP checkpoint loading, cutting read syscall volume from **95.22 MB to 1.30 MB** and median consolidation time from 1.024 s to 0.679 s in a 40-expert benchmark [#9375](https://github.com/deepspeedai/DeepSpeed/pull/9375). Fixed a build metadata probe when PyTorch lacks the NCCL version binding [#9300](https://github.com/deepspeedai/DeepSpeed/pull/9300). Preserved the CPU shared-memory fast path for eligible local groups and fixed non-local or replacement process groups to use distributed inference reductions [#9334](https://github.com/deepspeedai/DeepSpeed/pull/9334).
 
 **SGLang** [#57831](https://github.com/sgl-project/sglang/pull/57831) · Fixed the Ling3 parser so it keeps text between and after tool calls. Streaming and non-streaming text matched across **49 chunking patterns**.
 
