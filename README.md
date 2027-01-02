@@ -12,15 +12,16 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./assets/agent-still-dark.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/agent-still-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/agent-dark.svg">
-  <img src="./assets/agent-light.svg" width="100%" alt="Agent Infra · OpenSandbox · 14 merged PRs. A terminal inside a glass sandbox.">
+  <img src="./assets/agent-light.svg" width="100%" alt="Agent Infra · OpenSandbox · 15 merged PRs. A terminal inside a glass sandbox.">
 </picture>
 
-**OpenSandbox** · 14 merged PRs
+**OpenSandbox** · 15 merged PRs
 
 [**#3999**](https://github.com/opensandbox-group/OpenSandbox/pull/3999) · Made failed-snapshot recovery restart-safe, waiting for source-container unpause recovery before finalizing the failure.
 
 | PR | Contribution |
 | :--- | :--- |
+| [#4298](https://github.com/opensandbox-group/OpenSandbox/pull/4298) | **Container log processing** · Indexed pending log spans by ACK token, cutting repeated-ACK time from **270.3 to 4.5 µs** and allocations from **4,114 to 16** in a 4,096-record benchmark. |
 | [#3400](https://github.com/opensandbox-group/OpenSandbox/pull/3400) [#3422](https://github.com/opensandbox-group/OpenSandbox/pull/3422) | **Process cleanup** · Reserved the shell PID until cleanup and stopped orphaned jobs across process groups, even when the shell ignored `SIGHUP`. |
 | [#3925](https://github.com/opensandbox-group/OpenSandbox/pull/3925) [#4018](https://github.com/opensandbox-group/OpenSandbox/pull/4018) | **Kubernetes compatibility** · Accepted dotted PVC names and fixed warm Pod creation for Pool names up to 253 characters. |
 | [#4168](https://github.com/opensandbox-group/OpenSandbox/pull/4168) | **Python SDK** · Prevented retry backoff overflow. |
@@ -39,12 +40,12 @@ M.S. candidate in AI · [ieeepyc@gmail.com](mailto:ieeepyc@gmail.com)
 **Docker Agent** · 7 merged PRs<br>
 Batching writes after the first chunk cut updates to the assistant row **from 4,097 to 6** in a SQLite test with 4,096 simulated chunks [#5182](https://github.com/docker/docker-agent/pull/5182). Nested replies can now finish while the parent is still streaming [#5287](https://github.com/docker/docker-agent/pull/5287). Exposed inline skills as ACP slash commands [#5251](https://github.com/docker/docker-agent/pull/5251) and preserved unpriced usage across session reloads [#5288](https://github.com/docker/docker-agent/pull/5288). Ensured Zed receives ACP slash commands after session creation [#5339](https://github.com/docker/docker-agent/pull/5339). LSP rename now reports the files and edit counts already applied if a later workspace edit fails [#5418](https://github.com/docker/docker-agent/pull/5418). Isolated per-command provider lookups to eliminate a CI data race in model-list tests [#5455](https://github.com/docker/docker-agent/pull/5455).
 
-**Kubernetes & ecosystem** · 9 merged PRs
+**Kubernetes & ecosystem** · 11 merged PRs
 
 | Project | Contributions |
 | :--- | :--- |
 | Kubernetes | Removed a validation dependency from three resource API versions and tested the 253-character pool name limit [#144878](https://github.com/kubernetes/kubernetes/pull/144878). |
-| Kubespray | Removed stale secondary NodeLocal DNS DaemonSets [#13921](https://github.com/kubernetes-sigs/kubespray/pull/13921), migrated Molecule to native Ansible inventory [#13922](https://github.com/kubernetes-sigs/kubespray/pull/13922), and centralized Youki, runc and Kata runtime binary paths to simplify reset [#13926](https://github.com/kubernetes-sigs/kubespray/pull/13926). Prevented duplicate runsc and kata-qemu runtime tables, with containerd configuration validation improving from **18/32 to 32/32** across two template versions [#13925](https://github.com/kubernetes-sigs/kubespray/pull/13925). |
+| Kubespray | Restored Docker support on Debian 13 with deb822 APT repositories and a dedicated keyring, verifying idempotent setup and reset [#13934](https://github.com/kubernetes-sigs/kubespray/pull/13934). Fixed offline archive selection for Linux clusters when run on macOS [#13935](https://github.com/kubernetes-sigs/kubespray/pull/13935). Removed stale secondary NodeLocal DNS DaemonSets [#13921](https://github.com/kubernetes-sigs/kubespray/pull/13921), migrated Molecule to native Ansible inventory [#13922](https://github.com/kubernetes-sigs/kubespray/pull/13922), and centralized Youki, runc and Kata runtime binary paths to simplify reset [#13926](https://github.com/kubernetes-sigs/kubespray/pull/13926). Prevented duplicate runsc and kata-qemu runtime tables, with containerd configuration validation improving from **18/32 to 32/32** across two template versions [#13925](https://github.com/kubernetes-sigs/kubespray/pull/13925). |
 | Kueue | Tested CapacityBuffer reconciliation in both workload patch modes [#21314](https://github.com/kubernetes-sigs/kueue/pull/21314) and aligned simulator factory return types [#21205](https://github.com/kubernetes-sigs/kueue/pull/21205). |
 | Gateway API | Updated CRD reference generation depth [#5525](https://github.com/kubernetes-sigs/gateway-api/pull/5525). |
 | Kind | Updated WSL2 session-affinity kernel guidance [#4344](https://github.com/kubernetes-sigs/kind/pull/4344). |
@@ -86,6 +87,7 @@ Fixed AutoTP checkpoint loading that left unrecognized normalization weights unl
 <summary>Other systems contributions</summary>
 
 - **ClickHouse** · Stopped reporting cancelled scalar subqueries as server errors [#141292](https://github.com/ClickHouse/ClickHouse/pull/141292) and fixed a race in an MSSQL gateway test [#141286](https://github.com/ClickHouse/ClickHouse/pull/141286).
+- **Netty** · Clarified filesystem and alignment constraints for direct I/O transfers with io_uring [#18902](https://github.com/netty/netty/pull/18902).
 - **Apache Dubbo** · Fixed a Triple RPC readiness check that could throw before the stream initialized [#16788](https://github.com/apache/dubbo/pull/16788).
 
 </details>
